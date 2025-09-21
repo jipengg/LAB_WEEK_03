@@ -1,44 +1,20 @@
 package com.example.lab_week_03
 
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.FragmentContainerView
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-interface CoffeeListener {
-    fun onSelected(id: Int)
-}
-
-class MainActivity : AppCompatActivity(), CoffeeListener {
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        // biar layout ngepas dengan status bar/navigation bar
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.fragment_container)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        if (savedInstanceState == null) {
-            val container = findViewById<FragmentContainerView>(R.id.fragment_container)
-            val listFragment = ListFragment()
-            supportFragmentManager.beginTransaction()
-                .add(container.id, listFragment)
-                .commit()
-        }
-    }
-
-    override fun onSelected(id: Int) {
-        val container = findViewById<FragmentContainerView>(R.id.fragment_container)
-        val detailFragment = DetailFragment.newInstance(id)
-        supportFragmentManager.beginTransaction()
-            .replace(container.id, detailFragment)
-            .addToBackStack(null)
-            .commit()
     }
 }

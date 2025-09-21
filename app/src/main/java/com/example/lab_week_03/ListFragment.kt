@@ -1,40 +1,42 @@
 package com.example.lab_week_03
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.findNavController
 
-class ListFragment : Fragment(), View.OnClickListener {
-
-    private lateinit var coffeeListener: CoffeeListener
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        if (context is CoffeeListener) {
-            coffeeListener = context
-        } else {
-            throw RuntimeException("Activity must implement CoffeeListener")
-        }
-    }
+class ListFragment : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? = inflater.inflate(R.layout.fragment_list, container, false)
+    ): View? {
+        return inflater.inflate(R.layout.fragment_list, container, false)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        listOf(
-            view.findViewById<View>(R.id.affogato),
-            view.findViewById<View>(R.id.americano),
-            view.findViewById<View>(R.id.latte)
-        ).forEach { it.setOnClickListener(this) }
+
+        // ambil semua view item list (id di fragment_list.xml)
+        val coffeeList = listOf<View>(
+            view.findViewById(R.id.affogato),
+            view.findViewById(R.id.americano),
+            view.findViewById(R.id.latte)
+            // nanti bisa ditambah 2 lagi untuk assignment
+        )
+
+        // pasang listener klik → navigasi ke DetailFragment
+        coffeeList.forEach { coffee ->
+            val bundle = Bundle().apply { putInt(COFFEE_ID, coffee.id) }
+            coffee.setOnClickListener {
+                coffee.findNavController().navigate(R.id.coffee_id_action, bundle)
+            }
+        }
     }
 
-    override fun onClick(v: View?) {
-        v?.let { coffeeListener.onSelected(it.id) }
+    companion object {
+        const val COFFEE_ID = "COFFEE_ID"
     }
 }
