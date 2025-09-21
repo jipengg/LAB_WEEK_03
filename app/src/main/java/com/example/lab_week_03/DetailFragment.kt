@@ -4,48 +4,65 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.navigation.findNavController
 
 class DetailFragment : Fragment() {
-
-    private val coffeeTitle: TextView? get() = view?.findViewById(R.id.coffee_title)
-    private val coffeeDesc: TextView? get() = view?.findViewById(R.id.coffee_desc)
-
-    companion object {
-        private const val COFFEE_ID = "COFFEE_ID"
-        fun newInstance(coffeeId: Int) =
-            DetailFragment().apply {
-                arguments = Bundle().apply { putInt(COFFEE_ID, coffeeId) }
-            }
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        val coffeeId = arguments?.getInt(COFFEE_ID, 0) ?: 0
-        setCoffeeData(coffeeId)
-    }
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? = inflater.inflate(R.layout.fragment_detail, container, false)
+    ): View? {
+        return inflater.inflate(R.layout.fragment_detail, container, false)
+    }
 
-    fun setCoffeeData(id: Int) {
-        when (id) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Ambil id kopi dari arguments
+        val coffeeId = arguments?.getInt(ListFragment.COFFEE_ID, 0) ?: 0
+
+        // Tampilkan data sesuai id
+        setCoffeeData(view, coffeeId)
+
+        // Tombol back untuk kembali ke ListFragment
+        val btnBack = view.findViewById<Button>(R.id.btn_back)
+        btnBack.setOnClickListener {
+            it.findNavController().navigateUp()
+        }
+    }
+
+    private fun setCoffeeData(view: View, coffeeId: Int) {
+        val titleView = view.findViewById<TextView>(R.id.coffee_title)
+        val descView = view.findViewById<TextView>(R.id.coffee_description)
+
+        when (coffeeId) {
             R.id.affogato -> {
-                coffeeTitle?.text = getString(R.string.affogato_title)
-                coffeeDesc?.text = getString(R.string.affogato_desc)
+                titleView.text = "Affogato"
+                descView.text = "Affogato adalah kopi dengan es krim vanilla di atasnya."
             }
             R.id.americano -> {
-                coffeeTitle?.text = getString(R.string.americano_title)
-                coffeeDesc?.text = getString(R.string.americano_desc)
+                titleView.text = "Americano"
+                descView.text = "Americano adalah espresso ditambah air panas."
             }
             R.id.latte -> {
-                coffeeTitle?.text = getString(R.string.latte_title)
-                coffeeDesc?.text = getString(R.string.latte_desc)
+                titleView.text = "Latte"
+                descView.text = "Latte adalah campuran espresso dan susu steamed."
+            }
+            R.id.cappuccino -> {
+                titleView.text = "Cappuccino"
+                descView.text = "Cappuccino adalah espresso dengan busa susu tebal."
+            }
+            R.id.mocha -> {
+                titleView.text = "Mocha"
+                descView.text = "Mocha adalah campuran kopi, susu, dan cokelat."
             }
         }
+    }
+
+    companion object {
+        const val COFFEE_ID = "COFFEE_ID"
     }
 }

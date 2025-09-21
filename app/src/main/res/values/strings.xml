@@ -19,4 +19,8 @@
     <string name="latte_desc">
         A tall, mild "milk coffee". Espresso with steamed milk and milk foam poured over it.
     </string>
+
+    <string name="desc_cappuccino">Cappuccino adalah espresso dengan busa susu tebal.</string>
+    <string name="desc_mocha">Mocha adalah campuran kopi, susu, dan cokelat.</string>
+
 </resources>
